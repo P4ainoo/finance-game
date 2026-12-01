@@ -72,6 +72,7 @@ export const MiniGame3CashBudget: React.FC = () => {
   );
   const [selectedChipId, setSelectedChipId] = useState<string | null>(null);
   const [dragOverMonth, setDragOverMonth] = useState<number | null>(null);
+  const [solvedThisRound, setSolvedThisRound] = useState(false);
   const [feedback, setFeedback] = useState<{
     tone: 'info' | 'success' | 'error';
     title: string;
@@ -130,6 +131,7 @@ export const MiniGame3CashBudget: React.FC = () => {
     setScenario(nextScenario);
     setPlacedChips(nextScenario.initialPlaced);
     setSelectedChipId(null);
+    setSolvedThisRound(false);
     setFeedback(null);
   };
 
@@ -137,6 +139,7 @@ export const MiniGame3CashBudget: React.FC = () => {
     playSound('click');
     setPlacedChips(scenario.initialPlaced);
     setSelectedChipId(null);
+    setSolvedThisRound(false);
     setFeedback(null);
   };
 
@@ -153,14 +156,19 @@ export const MiniGame3CashBudget: React.FC = () => {
       });
     } else if (allAboveMin) {
       playSound('victory');
-      earnCoinsAndXp(150, 50);
-      const minBal = Math.min(...balances);
-      if (minBal > progress.highScores.miniGame3BestBalance) {
-        updateHighScore({ miniGame3BestBalance: minBal });
+      if (!solvedThisRound) {
+        setSolvedThisRound(true);
+        earnCoinsAndXp(150, 50);
+        const minBal = Math.min(...balances);
+        if (minBal > progress.highScores.miniGame3BestBalance) {
+          updateHighScore({ miniGame3BestBalance: minBal });
+        }
       }
       setFeedback({
         tone: 'success',
-        title: 'Cash Budget Balanced! +€150 & +50 XP',
+        title: solvedThisRound
+          ? 'Cash Budget Balanced!'
+          : 'Cash Budget Balanced! +€150 & +50 XP',
         desc: 'Every month stays safely above the €15,000 minimum cash buffer!',
       });
     } else {

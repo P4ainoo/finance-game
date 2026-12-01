@@ -25,6 +25,7 @@ export const BossFightScreen: React.FC = () => {
     applyWrongAnswer,
     earnCoinsAndXp,
     takeRescueLoan,
+    restoreHearts,
     markBossDefeated,
     consumeHintItem,
     openSlideSupport,
@@ -199,6 +200,9 @@ export const BossFightScreen: React.FC = () => {
 
   const handleRestart = () => {
     playSound('click');
+    if (progress.hearts <= 0) {
+      restoreHearts();
+    }
     setBossQuestions(pickBossQuestions(BOSS_QUESTION_COUNT));
     setCurrentQIdx(0);
     setBossHP(MAX_BOSS_HP);
@@ -639,7 +643,10 @@ export const BossFightScreen: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => goToTab('map')}
+              onClick={() => {
+                if (progress.hearts <= 0) restoreHearts();
+                goToTab('map');
+              }}
               className="flex-1 min-h-[50px] rounded-2xl bg-surface-container-low text-on-surface font-extrabold shadow-[0_4px_0_0_#e5ddcc] active:translate-y-1 transition-all cursor-pointer"
             >
               Back to Map

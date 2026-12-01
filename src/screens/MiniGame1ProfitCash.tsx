@@ -58,8 +58,8 @@ export const MiniGame1ProfitCash: React.FC = () => {
   useEffect(() => {
     if (finished && !rewardedRef.current) {
       rewardedRef.current = true;
-      const bonusCoins = correctCount * 35 + bestCombo * 15;
-      earnCoinsAndXp(bonusCoins, 40);
+      const bonusCoins = correctCount > 0 ? correctCount * 35 + bestCombo * 15 : 0;
+      earnCoinsAndXp(bonusCoins, correctCount > 0 ? 40 : 10);
       if (score > progress.highScores.miniGame1) {
         updateHighScore({ miniGame1: score });
       }
@@ -364,7 +364,8 @@ export const MiniGame1ProfitCash: React.FC = () => {
             <h2 className="text-2xl font-extrabold text-on-surface">Patio Treasury Mastered!</h2>
             <p className="text-sm font-semibold text-on-surface-variant">
               You sorted {correctCount}/{deck.length} events with a x{bestCombo} max combo (+€
-              {correctCount * 35 + bestCombo * 15} &amp; +40 XP earned).
+              {correctCount > 0 ? correctCount * 35 + bestCombo * 15 : 0} &amp; +
+              {correctCount > 0 ? 40 : 10} XP earned).
             </p>
             <div className="flex gap-2 w-full">
               <button

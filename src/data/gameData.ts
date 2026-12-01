@@ -17,6 +17,11 @@ import hotelMiradorPhoto from '../assets/images/hotel_mirador_photo_179615922162
 import patiosEscenaSierra from '../assets/images/patios_escena_sierra_1796159222373.jpg';
 import auditorCuteBoss from '../assets/images/auditor_cute_boss_1796159222263.jpg';
 
+const makeAvatarSvg = (initials: string, bg: string, fg: string) =>
+  `data:image/svg+xml;utf8,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="48" fill="${bg}"/><circle cx="48" cy="36" r="14" fill="${fg}" opacity="0.18"/><text x="48" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="30" fill="${fg}">${initials}</text></svg>`
+  )}`;
+
 export const STITCH_IMAGES = {
   appLogo: donEuroCuteMascot,
   playerAvatar: donEuroCuteMascot,
@@ -48,20 +53,13 @@ export const STITCH_IMAGES = {
   auditorFull: auditorCuteBoss,
   shopGeranium: patioJuderiaPhoto,
   shopFountain: cordobaHeroBanner,
-  lbMateo:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuAWQZD4z58Lu2rO0S76vBrmFNTIdDKQAyt0Tt2dXMT93IYfT-IOBwBVel-tROx7umfUfIfZtQ1yn9snYiKvGQPIa9O5XeA90Wd7JwMlFnPvD7x1VYKqcn_fEG31Gh5oX7pxf-sF5jTQo59GArflz8MdmwW_acGFDsUNkNTcRF0OFWos0819Aw0h1j5MIFS1ue7G8zlM_AfBIlmvnXYdqjaByfn-i9O_YtFMsWCy8CQ',
-  lbLucia:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuCbO2NFbeNJ_Psc6NNNa15-63csVFQC-jmERIa4L7q3MfCybhb-iPkz62Ddu8zRXT0etoBsm1HGz2HeA3MiVF4LVuJIHbsToZ4y6I4Lc08sXrLMXpRTYyeoeP7hPcKsqOtkLAHgHFENth2kn-erAzhMXGw2ThBjwss0pWqLVWF8TISoni9w-C-8Zhmy02KxxX-kyEt0liO3MPwXW1KlEOh0AdBR57dTfxaUR_n7SsU',
-  lbSofia:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuBMqC-w9AWloVaYqKqAhHMMmfzQ8GK4r5a27ZlNn54XTwmcLv2Hy7wZMiqKl6hLJc30YERkmJNgiP7SRVp2s7_cUWjG3_ZucVOap6JQLLlbjbiTUatyrjsd-rDtcNE78MTipcjQM2Bm7fXUlMIkj_qsb_clgJLZbL2rQWk6ErcFst_rSXESWsY8eV_e993vSDaS2dhV_fuCLDjEKfnaz88G85Wyc9g-uVkqJX9Ng7I',
-  lbCarlos:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuDwcxQtYK3M5HG3_B5gqu65-LowsBWFKn5oO644N7yRMIZ6zxLcSq8p-tcCzPMR1V97e1Ar9IKbbf5_Bdur-03VIrbqtAc7vc7u02q4QlHCJklE5TxV4C4Mai87U2EOq8NI3AIzMP3e6URS2m18R-XpsJ168QCCfO6AbHFjs9bAtwHlMaW4GsodY48-9pYqjR4B-AzXo60bj_UpC2LWIsawQbMfkMUTvlDh4AX2CiM',
-  lbElena:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuCyz-gg9CJ5Tn0Jzb246LtOPb8LoxVwxq3HNBOGg4PYhx8WNz5cXXcbq2OVzbuur13a-i--CVpHGuXXhSGdLTagXksIKOjUejGC0D-Yw7cUveM3zk73gh637ulFuQwlyF69vLvdiTOYHwXgL8esUVBr-Ff6P1kq4jJDLZg7I85EXZ9KlZQ4l15UGWMak4XDdB7DDqcwl63roQ6Zv8DrxzutD3WOFXFiVXJIThzgfA8',
-  lbJavier:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuCmzWwGzAsDjigFGd8FY6PXHwu7jXVwrYJFkv2liN-kM0J2jHlsOlwYOLnTxIUntr0RNP4tgyGAHpCqN4cIit5GpB6dcc8a02kMyuO9HbQxbeXvibWWeqJk5ZXg8_0-Mr-zH1CUeXZUpo3zGd-bKxcxoXukx0Z8GA-H9c1OS_7HCgnZoXrBOI3W5PQZESuwGRtgpiQs0oIinqD6CCDb4sR1FkvY3g2wGC16n2D-nqM',
-  lbCarmen:
-    'https://lh3.googleusercontent.com/aida-public/AB6AXuBRsp4daWFkODXvk23Mc2UBcMi-PEak2G-LycHoW8rWkP3M0fNcMojZ3PlsgS76cGhMAvULr3ECar7un6fO567sXZILsXTjbAWTb0I9rtxvNVwU3SiH9f6HCYt7O7nBWyUIlpJKtoM1pCbcA0kWmi4Hwan2i3iXGUmshS0LQ3MJflGqH_fIfiQymiIJskssuADyyzyvw58Gm16JxRNksvzamSyU5hqC5zoUBvG8_fs',
+  lbMateo: makeAvatarSvg('MR', '#dce6ff', '#154fa8'),
+  lbLucia: makeAvatarSvg('LG', '#ffe3ad', '#6e4f00'),
+  lbSofia: makeAvatarSvg('SM', '#98f5b3', '#005229'),
+  lbCarlos: makeAvatarSvg('CV', '#ffdad6', '#93000a'),
+  lbElena: makeAvatarSvg('EP', '#f4efe4', '#252754'),
+  lbJavier: makeAvatarSvg('JL', '#dce6ff', '#1f5fbf'),
+  lbCarmen: makeAvatarSvg('CD', '#ffe3ad', '#8a5e00'),
 };
 
 export const DON_EURO_EXPRESSIONS: DonEuroExpression[] = [

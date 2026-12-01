@@ -62,7 +62,9 @@ const AppRouter: React.FC = () => {
             <ProfileHubScreen initialSubView={screen.profileSub || 'cast'} />
           )}
 
-          {screen.type === 'question' && <QuestionScreen nodeId={screen.nodeId} />}
+          {screen.type === 'question' && (
+            <QuestionScreen key={screen.nodeId} nodeId={screen.nodeId} />
+          )}
           {screen.type === 'boss-fight' && <BossFightScreen />}
           {screen.type === 'mini-game-1' && <MiniGame1ProfitCash />}
           {screen.type === 'mini-game-2' && <MiniGame2Breakeven />}
